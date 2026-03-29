@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Probability Path — Grade 9 to GMAT</title>
+  <meta name="description" content="A structured ~5-hour path from basic probability through combinatorics to GMAT-style reasoning, with problems and curated links." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Table of contents">
+      <p class="brand">Probability Path</p>
+      <p class="brand-sub">Intuition from foundations to GMAT-style word problems</p>
+      <nav>
+        <p class="nav-section">Start here</p>
+        <ul>
+          <li><a href="#how">How to use ~5 hours</a></li>
+        </ul>
+        <p class="nav-section">Chapters</p>
+        <ul>
+          <li><a href="#part1">1 · Sample spaces &amp; rules</a></li>
+          <li><a href="#part2">2 · Conditional &amp; Bayes</a></li>
+          <li><a href="#part3">3 · Counting &amp; combinations</a></li>
+          <li><a href="#part4">4 · Expectation &amp; classic models</a></li>
+          <li><a href="#part5">5 · GMAT toolkit</a></li>
+          <li><a href="#mental">Mental models &amp; checklist</a></li>
+        </ul>
+      </nav>
+      <p class="time-badge">~5 hr suggested</p>
+    </aside>
+
+    <main>
+      <p class="intro-lead">You already speak the language of algebra and functions. This site retrains your intuition: how to <em>see</em> a probability story, choose a counting structure, and avoid the traps that show up on standardized exams.</p>
+      <p class="intro-meta">Work top to bottom once, then circle back to weak spots. Every chapter has practice and hand-picked reading—not a substitute for a full textbook, but a guided tour.</p>
+
+      <section id="how">
+        <h2>How to use about five hours</h2>
+        <ol>
+          <li><strong>Hour 1 —</strong> <a href="#part1">Part 1</a>: sample spaces, equally likely outcomes, complement, inclusion for “or.”</li>
+          <li><strong>Hour 2 —</strong> <a href="#part2">Part 2</a>: conditioning, independence, tree diagrams, Bayes in plain language.</li>
+          <li><strong>Hour 3 —</strong> <a href="#part3">Part 3</a>: multiplication principle, permutations vs combinations, “choose” fluency.</li>
+          <li><strong>Hour 4 —</strong> <a href="#part4">Part 4</a>: random variables, expectation, binomial and geometric intuition.</li>
+          <li><strong>Hour 5 —</strong> <a href="#part5">Part 5</a>: GMAT patterns—at least one, with/without replacement, overlapping groups, careful wording.</li>
+        </ol>
+        <div class="callout">
+          <strong>Study loop:</strong> Read the intuition → try each problem closed-book → reveal solution → note which <a href="#mental">mental model</a> you missed.
+        </div>
+        <h3>Curated articles &amp; interactives (browse anytime)</h3>
+        <div class="links-grid">
+          <a href="https://seeing-theory.brown.edu/" target="_blank" rel="noopener noreferrer">
+            Seeing Theory (Brown)
+            <span>Interactive visualizations—distributions, Bayes, CLT basics.</span>
+          </a>
+          <a href="https://openstax.org/books/introductory-statistics/pages/3-introduction" target="_blank" rel="noopener noreferrer">
+            OpenStax — Introductory Statistics
+            <span>Free textbook; probability through inference with exercises.</span>
+          </a>
+          <a href="https://www.khanacademy.org/math/statistics-probability/probability-library" target="_blank" rel="noopener noreferrer">
+            Khan Academy — Probability library
+            <span>Short videos from events through Bayes; good drill.</span>
+          </a>
+          <a href="https://brilliant.org/wiki/discrete-mathematics/probability/" target="_blank" rel="noopener noreferrer">
+            Brilliant — Probability wiki
+            <span>Condensed definitions and problem archetypes.</span>
+          </a>
+          <a href="https://artofproblemsolving.com/wiki/index.php/Probability" target="_blank" rel="noopener noreferrer">
+            AoPS Wiki — Probability
+            <span>Competition-style tricks; overlaps contest + GMAT thinking.</span>
+          </a>
+          <a href="https://www.statisticshowto.com/probability-and-statistics/probability-main/" target="_blank" rel="noopener noreferrer">
+            Statistics How To — Probability hub
+            <span>Plain-language articles on many standard topics.</span>
+          </a>
+          <a href="https://www.probabilitycourse.com/chapter1/1_2_0_solving_probability_problems.php" target="_blank" rel="noopener noreferrer">
+            Probability Course — Solving problems
+            <span>More formal; good if you want axioms spelled out.</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="part1">
+        <h2>1 · Sample spaces, axioms, and the first shortcuts</h2>
+        <p>A <strong>probability</strong> is a number between 0 and 1 attached to an <strong>event</strong> (a set of outcomes). The <strong>sample space</strong> <span class="math">Ω</span> is the complete list of mutually exclusive outcomes you allow in your model.</p>
+        <p><strong>Classical (Laplace) probability:</strong> if all outcomes in a <em>finite</em> sample space are equally likely, then <span class="math">P(A) = |A| / |Ω|</span>—favorable count over total count. Most grade-9 problems hide in this assumption; GMAT problems often force you to <em>build</em> the right sample space or use complements.</p>
+        <h3>Axioms (what “probability” must satisfy)</h3>
+        <ol>
+          <li><span class="math">P(A) ≥ 0</span></li>
+          <li><span class="math">P(Ω) = 1</span></li>
+          <li>For disjoint events <span class="math">A₁, A₂, …</span>, <span class="math">P(A₁ ∪ A₂ ∪ ⋯) = P(A₁) + P(A₂) + ⋯</span></li>
+        </ol>
+        <p>From these: <span class="math">P(Aᶜ) = 1 − P(A)</span>. For any two events, <span class="math">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</span>—you subtract the overlap so you do not double-count.</p>
+        <div class="callout">
+          <strong>Intuition:</strong> Probability is “measure of plausible worlds consistent with your model.” Wrong model ⇒ right arithmetic, wrong answer.
+        </div>
+
+        <h3>Sample problems</h3>
+        <div class="problem">
+          <p class="problem-title">Die and coin</p>
+          <p>A fair six-sided die and a fair coin are tossed. What is the probability the die shows an even number <em>and</em> the coin is heads?</p>
+          <details>
+            <summary>Show solution</summary>
+            <div class="solution">
+              <p>Sample space size: <span class="math">6 × 2 = 12</span> equally likely pairs. Favorable: die even (2,4,6) → 3 choices; coin H → 1. So <span class="math">3/12 = 1/4</span>.</p>
+              <p>Alternatively: <span class="math">P(even) = 1/2</span>, <span class="math">P(H) = 1/2</span>, independent ⇒ <span class="math">(1/2)(1/2) = 1/4</span>.</p>
+            </div>
+          </details>
+        </div>
+        <div class="problem">
+          <p class="problem-title">Complement shortcut</p>
+          <p>Two fair dice are rolled. What is the probability that <em>at least one</em> shows a 6?</p>
+          <details>
+            <summary>Show solution</summary>
+            <div class="solution">
+              <p><span class="math">P(≥1 six) = 1 − P(no sixes)</span>. Each die misses 6 with probability <span class="math">5/6</span>; independent rolls ⇒ <span class="math">1 − (5/6)² = 1 − 25/36 = 11/36</span>.</p>
+            </div>
+          </details>
+        </div>
+        <div class="problem">
+          <p class="problem-title">Inclusion–exclusion (two events)</p>
+          <p>A card is drawn from a standard 52-card deck. What is the probability it is a heart <em>or</em> a face card (J, Q, K)?</p>
+          <details>
+            <summary>Show solution</summary>
+            <div class="solution">
+              <p><span class="math">P(H ∪ F) = P(H) + P(F) − P(H ∩ F)</span>. Hearts: <span class="math">13/52</span>. Face cards: <span class="math">12/52</span>. Heart face cards: 3. So <span class="math">13/52 + 12/52 − 3/52 = 22/52 = 11/26</span>.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Read more</h3>
+        <div class="links-grid">
+          <a href="https://www.khanacademy.org/math/statistics-probability/probability-library/basic-theoretical-probability/a/probability-the-basics" target="_blank" rel="noopener noreferrer">
+            Khan — Probability: the basics
+            <span>Sample spaces and classical probability.</span>
+          </a>
+          <a href="https://seeing-theory.brown.edu/basic-probability/index.html" target="_blank" rel="noopener noreferrer">
+            Seeing Theory — Basic probability
+            <span>Visualizing events as areas.</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="part2">
+        <h2>2 · Conditional probability, independence, Bayes</h2>
+        <p><strong>Conditional probability:</strong> <span class="math">P(A | B) = P(A ∩ B) / P(B)</span>, defined when <span class="math">P(B) &gt; 0</span>. Read as “probability of A in the world where B is true.”</p>
+        <p><strong>Multiplication rule:</strong> <span class="math">P(A ∩ B) = P(B) · P(A | B) = P(A) · P(B | A)</span>. Chains along a story: multiply successive branch probabilities on a tree.</p>
+        <p><strong>Independence:</strong> A and B are independent iff <span class="math">P(A ∩ B) = P(A)P(B)</span> (equivalently <span class="math">P(A|B)=P(A)</span> when <span class="math">P(B)&gt;0</span>). <em>Do not assume independence</em> unless the problem says so or the physical setup justifies it (e.g. separate fair coins).</p>
+        <p><strong>Bayes’ theorem:</strong> <span class="math">P(A|B) = P(B|A) P(A) / P(B)</span>. Use it when you “flip” which conditioning is natural—e.g. test accuracy given disease vs disease given positive test.</p>
+        <div class="callout">
+          <strong>GMAT tip:</strong> Many “reverse” wording problems are Bayes or ratio arguments in disguise. Draw a small tree or a 2×2 contingency table.
+        </div>
+
+        <h3>Sample problems</h3>
+        <div class="problem">
+          <p class="problem-title">Drawing without replacement</p>
+          <p>An urn has 4 red and 6 blue balls. Two balls are drawn without replacement. What is the probability both are red?</p>
+          <details>
+            <summary>Show solution</summary>
+            <div class="solution">
+              <p><span class="math">P(R₁ ∩ R₂) = P(R₁) P(R₂|R₁) = (4/10)(3/9) = 12/90 = 2/15</span>.</p>
+            </div>
+          </details>
+        </div>
+        <div class="problem">
+          <p class="problem-title">Law of total probability</p>
+          <p>Factory A supplies 60% of widgets (2% defective); Factory B supplies 40% (5% defective). A random widget is defective. What is the probability it came from A?</p>
+          <details>
+            <summary>Show solution</summary>
+            <div class="solution">
+              <p>Let D = defective. <span class="math">P(D) = 0.6(0.02) + 0.4(0.05) = 0.012 + 0.02 = 0.032</span>.</p>
+              <p>Bayes: <span class="math">P(A|D) = P(D|A)P(A)/P(D) = (0.02)(0.6)/0.032 = 0.012/0.032 = 3/8</span>.</p>
+            </div>
+          </details>
+        </div>
+        <div class="problem">
+          <p class="problem-title">Independent?</p>
+          <p>A family has two children. Assume equally likely boy/girl and independence. Given that at least one is a boy, what is the probability both are boys?</p>
+          <details>
+            <summary>Show solution</summary>
+            <div class="solution">
+              <p>Sample space for birth order: {BB, BG, GB, GG}. “At least one boy” removes GG, leaving 3 equally likely outcomes. Only BB is double-boy ⇒ <span class="math">1/3</span>. (This is <em>not</em> the same as “the older child is a boy”—that conditioning would yield <span class="math">1/2</span>. Words matter.)</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Read more</h3>
+        <div class="links-grid">
+          <a href="https://www.khanacademy.org/math/statistics-probability/probability-library/conditional-probability-independence/v/introduction-to-dependent-probability" target="_blank" rel="noopener noreferrer">
+            Khan — Conditional probability intro
+            <span>Dependent events and trees.</span>
+          </a>
+          <a href="https://seeing-theory.brown.edu/compound-probability/index.html" target="_blank" rel="noopener noreferrer">
+            Seeing Theory — Compound probability
+            <span>Marginal, joint, conditional visually.</span>
+          </a>
+          <a href="https://brilliant.org/wiki/bayes-theorem/" target="_blank" rel="noopener noreferrer">
+            Brilliant — Bayes’ theorem
+            <span>Worked examples and problem sets.</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="part3">
+        <h2>3 · Counting: order, repetition, and “n choose k”</h2>
+        <p><strong>Multiplication principle:</strong> if you make a sequence of choices with <span class="math">n₁, n₂, …</span> options at each stage (regardless of earlier choices), total sequences = product.</p>
+        <p><strong>Permutations (order matters):</strong> arrange <span class="math">k</span> distinct objects from <span class="math">n</span>: <span class="math">P(n,k) = n!/(n−k)!</span>.</p>
+        <p><strong>Combinations (order irrelevant):</strong> choose a <span class="math">k</span>-element subset from <span class="math">n</span> distinct objects: <span class="math">C(n,k) = n!/(k!(n−k)!)</span>, read “n choose k.”</p>
+        <p><strong>Multiset / stars-and-bars (sketch):</strong> number of weakly nonnegative integer solutions to <span class="math">x₁+⋯+x_k = n</span> is <span class="math">C(n+k−1, k−1)</span>. Shows up in “identical balls into distinct bins” problems.</p>
+        <div class="callout">
+          <strong>Decision tree for counting:</strong> (1) Is the sample space equally likely? (2) Does order matter? (3) With or without replacement? (4) Are objects labeled or identical?
+        </div>
+
+        <h3>Sample problems</h3>
+        <div class="problem">
+          <p class="problem-title">Committees</p>
+          <p>How many ways can you choose a 3-person committee from 9 people?</p>
+          <details>
+            <summary>Show solution</summary>
+            <div class="solution">
+              <p><span class="math">C(9,3) = 9!/(3!6!) = (9×8×7)/(3×2×1) = 84</span>.</p>
+            </div>
+          </details>
+        </div>
+        <div class="problem">
+          <p class="problem-title">Anagrams with repetition</p>
+          <p>How many distinct rearrangements of the letters MISSISSIPPI?</p>
+          <details>
+            <summary>Show solution</summary>
+            <div class="solution">
+              <p>11 letters with multiplicities 4,4,2,1 for I,S,P,M. Multinomial: <span class="math">11!/(4!4!2!1!) = 34,650</span>.</p>
+            </div>
+          </details>
+        </div>
+        <div class="problem">
+          <p class="problem-title">Probability via counting</p>
+          <p>Five cards are dealt from a shuffled deck. What is the probability of a full house (three of one rank, two of another)?</p>
+          <details>
+            <summary>Show solution</summary>
+            <div class="solution">
+              <p>Choose rank for triple: 13 ways; choose 3 suits from 4: <span class="math">C(4,3)</span>. Choose different rank for pair: 12 ways; choose 2 suits: <span class="math">C(4,2)</span>. Hands: <span class="math">13 × C(4,3) × 12 × C(4,2)</span>. Total 5-card hands: <span class="math">C(52,5)</span>. Divide for probability ≈ 0.00144.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Read more</h3>
+        <div class="links-grid">
+          <a href="https://www.khanacademy.org/math/precalculus/x9ec601f2:combinatorics" target="_blank" rel="noopener noreferrer">
+            Khan — Combinatorics (Precalc)
+            <span>Permutations, combinations, binomial theorem tie-in.</span>
+          </a>
+          <a href="https://brilliant.org/wiki/combinatorics/" target="_blank" rel="noopener noreferrer">
+            Brilliant — Combinatorics wiki
+            <span>Techniques and harder constructions.</span>
+          </a>
+          <a href="https://artofproblemsolving.com/wiki/index.php/Combinatorics" target="_blank" rel="noopener noreferrer">
+            AoPS — Combinatorics
+            <span>Contest-flavored counting.</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="part4">
+        <h2>4 · Random variables, expectation, binomial &amp; geometric</h2>
+        <p>A <strong>random variable</strong> assigns a number to each outcome. <strong>Expectation</strong> <span class="math">E[X]</span> is the probability-weighted average: for finite values, <span class="math">E[X] = Σ x · P(X=x)</span>.</p>
+        <p><strong>Linearity of expectation</strong> holds even when variables are <em>not</em> independent: <span class="math">E[aX+bY+c] = aE[X]+bE[Y]+c</span>. This solves many “expected number of…” problems without joint distributions.</p>
+        <p><strong>Bernoulli trial:</strong> one success with probability <span class="math">p</span>. <strong>Binomial:</strong> number of successes in <span class="math">n</span> independent trials, <span class="math">X ~ Bin(n,p)</span>, <span class="math">P(X=k)=C(n,k)p^k(1-p)^{n-k}</span>, <span class="math">E[X]=np</span>.</p>
+        <p><strong>Geometric (one common version):</strong> trial count until first success, <span class="math">P(N=k)=(1-p)^{k-1}p</span>, <span class="math">E[N]=1/p</span>. (Some texts count failures before first success—always check the definition.)</p>
+
+        <h3>Sample problems</h3>
+        <div class="problem">
+          <p class="problem-title">Linearity trick</p>
+          <p>A fair die is rolled 12 times. What is the expected number of rolls that show 6?</p>
+          <details>
+            <summary>Show solution</summary>
+            <div class="solution">
+              <p>Let <span class="math">X_i = 1</span> if roll <span class="math">i</span> is 6, else 0. <span class="math">E[X_i]=1/6</span>. Total sixes <span class="math">X = Σ X_i</span> ⇒ <span class="math">E[X]=12/6=2</span>.</p>
+            </div>
+          </details>
+        </div>
+        <div class="problem">
+          <p class="problem-title">Binomial probability</p>
+          <p>Free throws: each shot independent, <span class="math">p=0.8</span>. In 10 attempts, what is the probability of exactly 8 makes?</p>
+          <details>
+            <summary>Show solution</summary>
+            <div class="solution">
+              <p><span class="math">C(10,8) (0.8)^8 (0.2)^2</span>. (≈ 0.302 when evaluated.)</p>
+            </div>
+          </details>
+        </div>
+        <div class="problem">
+          <p class="problem-title">Geometric waiting time</p>
+          <p>You roll a fair die until you see a 6. What is the expected number of rolls?</p>
+          <details>
+            <summary>Show solution</summary>
+            <div class="solution">
+              <p>Success probability <span class="math">p=1/6</span> each trial, independent ⇒ expected trials until first success = <span class="math">1/p = 6</span>.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Read more</h3>
+        <div class="links-grid">
+          <a href="https://seeing-theory.brown.edu/distribution-discrete/index.html" target="_blank" rel="noopener noreferrer">
+            Seeing Theory — Discrete distributions
+            <span>Bernoulli, binomial, geometric visuals.</span>
+          </a>
+          <a href="https://www.khanacademy.org/math/statistics-probability/random-variables-stats-library" target="_blank" rel="noopener noreferrer">
+            Khan — Random variables
+            <span>Expectation and variance introduction.</span>
+          </a>
+          <a href="https://brilliant.org/wiki/expected-value/" target="_blank" rel="noopener noreferrer">
+            Brilliant — Expected value
+            <span>Linearity and puzzles.</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="part5">
+        <h2>5 · GMAT toolkit: phrasing, traps, and speed structures</h2>
+        <p>GMAT probability/combinatorics questions reward <strong>precise translation</strong> from English to a model. Watch for: “at least/at most” (complement), “given that” (conditional), “different” vs “indistinguishable,” and whether experiments are independent.</p>
+        <h3>High-frequency patterns</h3>
+        <ul>
+          <li><strong>At least one success:</strong> often <span class="math">1 − P(none)</span>.</li>
+          <li><strong>“Or”</strong> with overlap: inclusion–exclusion or casework.</li>
+          <li><strong>Arrangements with restrictions:</strong> place constrained objects first, or complement.</li>
+          <li><strong>Probability both happen:</strong> independent ⇒ multiply; dependent ⇒ condition sequentially.</li>
+        </ul>
+
+        <h3>Sample problems (GMAT style)</h3>
+        <div class="problem">
+          <p class="problem-title">Committee with a constraint</p>
+          <p>From 5 men and 4 women, form a 4-person committee with at least 2 women. How many committees?</p>
+          <details>
+            <summary>Show solution</summary>
+            <div class="solution">
+              <p>Casework on number of women: 2 women &amp; 2 men: <span class="math">C(4,2)C(5,2)=6×10=60</span>; 3W1M: <span class="math">C(4,3)C(5,1)=4×5=20</span>; 4W: <span class="math">C(4,4)=1</span>. Total <span class="math">81</span>. (Complement is possible but watch “all men” vs other exclusions.)</p>
+            </div>
+          </details>
+        </div>
+        <div class="problem">
+          <p class="problem-title">Ordered vs unordered</p>
+          <p>How many positive integers less than 10,000 have all distinct digits?</p>
+          <details>
+            <summary>Show solution</summary>
+            <div class="solution">
+              <p>1-digit: 9. 2-digit: <span class="math">9×9</span> (first 1–9, second any digit except first). 3-digit: <span class="math">9×9×8</span>. 4-digit: <span class="math">9×9×8×7</span>. Sum: <span class="math">9+81+648+4536 = 5274</span>.</p>
+            </div>
+          </details>
+        </div>
+        <div class="problem">
+          <p class="problem-title">Marbles and symmetry</p>
+          <p>A bag has 3 red and 7 blue marbles. Two marbles are drawn without replacement. What is the probability they are the same color?</p>
+          <details>
+            <summary>Show solution</summary>
+            <div class="solution">
+              <p><span class="math">P(RR)+P(BB) = (3/10)(2/9) + (7/10)(6/9) = 6/90 + 42/90 = 48/90 = 8/15</span>.</p>
+            </div>
+          </details>
+        </div>
+        <div class="problem">
+          <p class="problem-title">“Not both”</p>
+          <p>Events A and B are independent with <span class="math">P(A)=0.4</span>, <span class="math">P(B)=0.5</span>. What is the probability that <em>not both</em> occur?</p>
+          <details>
+            <summary>Show solution</summary>
+            <div class="solution">
+              <p><span class="math">1 − P(A∩B) = 1 − (0.4)(0.5) = 1 − 0.2 = 0.8</span>. (Contrast with “neither” which would be <span class="math">(0.6)(0.5)=0.3</span>.)</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Read more</h3>
+        <div class="links-grid">
+          <a href="https://www.mba.com/exam-prep/gmat-focus/quantitative-reasoning" target="_blank" rel="noopener noreferrer">
+            mba.com — GMAT Focus quant overview
+            <span>Official scope; use with practice tests.</span>
+          </a>
+          <a href="https://gmatclub.com/forum/search.php?search_id=tag&amp;tag_id=93" target="_blank" rel="noopener noreferrer">
+            GMAT Club — Probability tagged questions
+            <span>Large bank of discussed problems (forum).</span>
+          </a>
+          <a href="https://gmatclub.com/forum/search.php?search_id=tag&amp;tag_id=94" target="_blank" rel="noopener noreferrer">
+            GMAT Club — Combinatorics tagged questions
+            <span>Arrangements, committees, counting traps.</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="mental">
+        <h2>Mental models &amp; pre-flight checklist</h2>
+        <p>Before you compute, answer these in one breath:</p>
+        <ol>
+          <li><strong>Experiment:</strong> What is being randomized, once or repeatedly?</li>
+          <li><strong>Symmetry:</strong> Are outcomes equally likely? If not, use conditioning or a different sample space.</li>
+          <li><strong>Order:</strong> Does swapping two labeled outcomes change the event?</li>
+          <li><strong>Replacement:</strong> Does the first draw change the second’s probabilities?</li>
+          <li><strong>Independence:</strong> Assumed or earned?</li>
+          <li><strong>Translation:</strong> “At least one,” “given,” “exactly,” “at most,” “not both” — which formula matches?</li>
+        </ol>
+        <div class="callout">
+          <strong>Deep intuition goal:</strong> See a story as a <em>small graph</em>—branches for time order, <em>regions</em> for overlapping events, or a <em>grid</em> for pairs. The arithmetic is bookkeeping; the model is the math.
+        </div>
+        <p><strong>Optional video for geometric intuition:</strong> <a href="https://www.youtube.com/watch?v=HZGCoVF3YvM" target="_blank" rel="noopener noreferrer">3Blue1Brown — Bayes theorem</a> (visualizes conditional probability as area ratios).</p>
+      </section>
+
+      <footer>
+        <p>Static site: open <kbd>index.html</kbd> in a browser or serve the folder locally. Content is for self-study; verify exam-specific details with official GMAT materials.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
